@@ -12,3 +12,53 @@ Example communication on the request connection:
 
 - adapter: `00000112{"jsonrpc": "2.0", "id": 1, "method": "setBreakPoints", "params": {"path": "C:\\foo\\bar.jl", "lines": [1, 2, 3]}}`
 - debugger: `00000141{"jsonrpc": "2.0", "id": 1, "result": [{"verified": false}, {"verified": true, "line": 2, "id": 1}, {"verified": true, "line": 10, "id": 2}]}`
+
+# Request methods
+
+- `initialize`
+
+  params:
+
+  result:
+
+- `launch`
+
+  params:
+
+  result:
+
+- `configurationDone`
+
+  params:
+
+  result:
+
+- `setBreakPoints`
+
+  params: `{"path": "C:\\foo\\bar.jl", "lines": [1, 2, 3]}`
+
+  result: `[{"verified": false}, {"verified": true, "line": 2, "id": 1}, {"verified": true, "line": 10, "id": 2}]`
+
+# Event methods
+
+All events are [notifications](https://www.jsonrpc.org/specification#notification), which means they don't need responses.
+
+- `stopOnEntry`
+
+  params: `{"thread": 1}`
+
+- `stopOnStep`
+
+  params: `{"thread": 1}`
+
+- `stopOnBreakpoint`
+
+  params: `{"thread": 1}`
+
+- `stopOnException`
+
+  params: `{"thread": 1}`
+
+- `end`
+
+  no params
