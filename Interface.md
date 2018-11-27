@@ -15,29 +15,35 @@ Example communication on the request connection:
 
 # Request methods
 
-- `initialize`
-
-  params:
-
-  result:
-
 - `launch`
 
-  params:
+  params: `{"stopOnEntry": stopOnEntry}`
 
   result:
 
-- `configurationDone`
+- `clearBreakpoints`
 
-  params:
+  params: `{"path": "C:\\foo\\bar.jl"}`
 
   result:
 
-- `setBreakPoints`
+- `setBreakPoint`
 
-  params: `{"path": "C:\\foo\\bar.jl", "lines": [1, 2, 3]}`
+  params: `{"path": "C:\\foo\\bar.jl", "line": 1}`
 
   result: `[{"verified": false}, {"verified": true, "line": 2, "id": 1}, {"verified": true, "line": 10, "id": 2}]`
+
+- `continue`
+
+  params: `{ }`
+
+  result:
+
+- `next`
+
+  params: `{ }`
+
+  result:
 
 # Event methods
 
