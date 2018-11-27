@@ -25,11 +25,11 @@ Example communication on the request connection:
 
   params: `{"path": "C:\\foo\\bar.jl"}`
 
-  result:
+  result: `{ }`
 
-- `setBreakPoint`
+- `setBreakPoints`
 
-  params: `{"path": "C:\\foo\\bar.jl", "line": 1}`
+  params: `{"path": "C:\\foo\\bar.jl", "lines": [1, 2, 3]}`
 
   result: `[{"verified": false}, {"verified": true, "line": 2, "id": 1}, {"verified": true, "line": 10, "id": 2}]`
 
@@ -37,13 +37,13 @@ Example communication on the request connection:
 
   params: `{ }`
 
-  result:
+  result: `{"allThreadsContinued": true}`
 
 - `next`
 
   params: `{ }`
 
-  result:
+  result: `{ }`
 
 # Event methods
 
