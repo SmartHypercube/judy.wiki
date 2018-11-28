@@ -1,4 +1,4 @@
-After launching, Judy should immediately accept one connection on `localhost:8000` and one on `localhost:8001`, before executing any code. The first connection carries requests (from adapter to debugger). The second connection carries events (from debugger to adapter). The following protocol describes the communication on these connections.
+After launching, Judy should immediately accept one connection on `localhost:8000` and one on `localhost:18001`, before executing any code. The first connection carries requests (from adapter to debugger). The second connection carries events (from debugger to adapter). The following protocol describes the communication on these connections.
 
 # Packet
 ```
