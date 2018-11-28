@@ -15,11 +15,17 @@ Example communication on the request connection:
 
 # Request methods
 
+- `initialize`
+
+  params: `{ }`
+
+  result: `{ }`
+
 - `launch`
 
   params: `{"stopOnEntry": stopOnEntry}`
 
-  result:
+  result: '{ }'
 
 - `clearBreakpoints`
 
@@ -49,6 +55,10 @@ Example communication on the request connection:
 
 All events are [notifications](https://www.jsonrpc.org/specification#notification), which means they don't need responses.
 
+- `initialize `
+
+  params: `{ }`
+
 - `stopOnEntry`
 
   params: `{"thread": 1}`
@@ -67,4 +77,4 @@ All events are [notifications](https://www.jsonrpc.org/specification#notificatio
 
 - `end`
 
-  no params
+  params: `{ }`
