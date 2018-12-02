@@ -78,3 +78,12 @@ All events are [notifications](https://www.jsonrpc.org/specification#notificatio
 - `end`
 
   params: `{ }`
+
+## some reminders   
+1. On Windows: add your Julia binary to VSCode Settings:  
+```
+"julia.executablePath": "C:\\Your\\Path\\to\\Julia-1.0.2\\bin\\julia.exe"
+```
+
+2. Debugging your extension: use `Server + Extension` debug mode.   
+
