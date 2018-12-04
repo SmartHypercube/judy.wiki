@@ -81,29 +81,19 @@ Example communication on the request connection:
 
   All events are [notifications](https://www.jsonrpc.org/specification#notification), which means they don't need responses.
 
-- `initialize `
+- `initialized`
 
   params: `{ }`
 
-- `stopOnEntry`
+- `stopped`
 
-  params: `{"thread": 1}`
+  params: `{ "reason": "step", "description":"", "text": "" }`
 
-- `stopOnStep`
+  note: (1)reason values: 'step', 'breakpoint', 'exception', 'pause', 'entry', 'goto', etc. (2) description: full reason for the event, show in UI (3) text is additional information like exception name, show in UI
 
-  params: `{"thread": 1}`
+- `exited`
 
-- `stopOnBreakpoint`
-
-  params: `{"thread": 1}`
-
-- `stopOnException`
-
-  params: `{"thread": 1}`
-
-- `end`
-
-  params: `{ }`
+  params: `{ "exitCode": 0 }`
 
 ## some reminders   
 1. On Windows: add your Julia binary to VSCode Settings:  
