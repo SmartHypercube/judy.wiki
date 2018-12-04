@@ -65,7 +65,7 @@ Example communication on the request connection:
 
   params: `{ "frameId": 1 }`
 
-  result: `{ { "name": "main", "variablesReference": 37 } }`
+  result: `{ { "name": "main", "variablesReference": 37, "expensive": false } }`
 
   note: "variablesReference" is the reference of the variable container. 
 
