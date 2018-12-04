@@ -27,23 +27,23 @@ Example communication on the request connection:
 
   result: '{ }'
 
-- `clearBreakpoints`
-
-  params: `{"path": "C:\\foo\\bar.jl"}`
-
-  result: `{ }`
-
 - `setBreakPoints`
 
   params: `{"path": "C:\\foo\\bar.jl", "lines": [1, 2, 3]}`
 
   result: `[{"verified": false}, {"verified": true, "line": 2, "id": 1}, {"verified": true, "line": 10, "id": 2}]`
 
+- `configurationDone`
+
+  params: `{ }`
+
+  result: `{ }`
+
 - `continue`
 
   params: `{ }`
 
-  result: `{"allThreadsContinued": true}`
+  result: `{ }`
 
 - `next`
 
@@ -51,9 +51,35 @@ Example communication on the request connection:
 
   result: `{ }`
 
+- `threads`
+
+  we don't support multi-threading debug, so this request will be responded by the adapter and will not send to the debugger.
+
+- `stackTrace`
+
+  params: `{ }`
+
+  result: `{ { "frameId": 1, "path": "C:\\foo\\child.jl", "line": 1 }, { "frameId": 2, "path": "C:\\foo\\child.jl", "line": 5 }, { "frameId": 3, "path": "C:\\foo\\parent.jl", "line": 1 }  }`
+
+- `scopes`
+
+  params: `{ "frameId": 1 }`
+
+  result: `{ { "name": "main", "variablesReference": 37 } }`
+
+  note: "variablesReference" is the reference of the variable container. 
+
+- `variables`
+
+  params: `{ "variablesReference": 37 }`
+
+  result: `{ { "name": "my_float", "value": "23.09", "type": "float", "variablesReference": 0 }, { "name": "my_var", "value": "my_class{ _int: 1, _float: 5.99, _string: "too long to show i..." }", "type": "float", "variablesReference": 55 } }`
+
+  note: if variablesReference is > 0, the variable is structured and its children can be retrieved by passing variablesReference to the VariablesRequest.
+
 # Event methods
 
-All events are [notifications](https://www.jsonrpc.org/specification#notification), which means they don't need responses.
+  All events are [notifications](https://www.jsonrpc.org/specification#notification), which means they don't need responses.
 
 - `initialize `
 
