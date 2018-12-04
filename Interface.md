@@ -59,7 +59,7 @@ Example communication on the request connection:
 
   params: `{ }`
 
-  result: `{ { "frameId": 1, "path": "C:\\foo\\child.jl", "line": 1 }, { "frameId": 2, "path": "C:\\foo\\child.jl", "line": 5 }, { "frameId": 3, "path": "C:\\foo\\parent.jl", "line": 1 }  }`
+  result: `{ { "frameId": 1, "name": "my_func", "path": "C:\\foo\\child.jl", "line": 1 }, { "frameId": 2, "name": "my_func2", "path": "C:\\foo\\child.jl", "line": 5 }, { "frameId": 3, "name": "main", "path": "C:\\foo\\parent.jl", "line": 1 }  }`
 
 - `scopes`
 
